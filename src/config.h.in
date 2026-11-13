@@ -3,6 +3,8 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#define APP_VERSION "@PROJECT_VERSION@"
+#define APP_VERSION         "@PROJECT_VERSION@"
+#define GIT_COMMIT_HASH     "@GIT_COMMIT_HASH@"
+#define GIT_BRANCH          "@GIT_BRANCH@"
 
 #endif

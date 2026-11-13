@@ -62,7 +62,7 @@ MainWindow::MainWindow(QWidget *parent)
         ui->centralwidget->setStyleSheet("QScrollArea { background-image: url(\":/other/clipbg\"); }");
 
     UpdateWindowTitle();
-    QLabel* lbl_version= new QLabel(APP_VERSION);
+    QLabel* lbl_version= new QLabel(QString(GIT_COMMIT_HASH).first(7)+" ("+GIT_BRANCH+")");
     this->menuBar()->setCornerWidget(lbl_version, Qt::TopRightCorner);
 }
 
@@ -297,7 +297,9 @@ void MainWindow::on_actionAbout_triggered()
     tw.setWindowIcon(QIcon(":/icons/bitmap/about-banner"));
     QMessageBox::about(&tw, "About IndexBourne", "IndexBourne is a free and open source image editor aimed at "
                                             "game developement for retro platforms."
-                                            "\n\nCopyright (C) 2026 LoxoSoftware\nVersion "+QString(APP_VERSION));
+                                            "\n\nCopyright (C) 2026 LoxoSoftware"
+                                            "\nVersion: "+QString(APP_VERSION)+
+                                            "\nCommit: "+QString(GIT_COMMIT_HASH)+" ("+QString(GIT_BRANCH)+")");
 }
 
 void MainWindow::on_actionAboutQt_triggered()
