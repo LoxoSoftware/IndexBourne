@@ -578,7 +578,7 @@ void ImageCanvas::SetupTempLine(QPoint pos_a, QPoint pos_b, bool primary)
     if (dy<0)
         line_raster.flip(Qt::Vertical);
 #else
-    line_raster.mirror(dx<0, dy<0);
+    line_raster= line_raster.mirrored(dx<0, dy<0);
 #endif
 
     UpdateSelectionContentWithImage(line_raster);
