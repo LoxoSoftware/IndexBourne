@@ -398,7 +398,7 @@ border-bottom: 2px outset white;
            </item>
            <item>
             <property name="text">
-             <string>bitmap</string>
+             <string>Bitmap</string>
             </property>
            </item>
           </widget>

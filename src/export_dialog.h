@@ -49,6 +49,7 @@ public:
     QList<QString> GritFlags();
     unsigned int RegularExportSettings();
     int SpritesheetColumns(); // >0: columns, <0: auto
+    void SaveDefaults();
 
 private slots:
     void on_buttonBox_accepted();

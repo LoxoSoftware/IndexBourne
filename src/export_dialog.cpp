@@ -17,11 +17,16 @@
 */
 
 #include "src/export_dialog.h"
+#include "config.h"
 #include "src/ui_export_dialog.h"
 #include "src/project.h"
 #include <QFileDialog>
 #include <QMessageBox>
+#include <QJsonDocument>
+#include <QJsonValue>
+#include <QJsonObject>
 #include <cmath>
+#include <iostream>
 
 extern Project* current_project;
 
@@ -41,6 +46,37 @@ ExportDialog::ExportDialog(QWidget *parent)
     ui->chkCurrentFrameOnly->setEnabled(current_project->FrameCount() > 1);
     ui->spbColumns->setMaximum(current_project->FrameCount());
     on_spbColumns_valueChanged(ui->spbColumns->value());
+
+    QFile iconf= QFile(PATH_EXPORT_CONF);
+    bool has_defaults= iconf.open(QIODevice::ReadOnly);
+
+    if (has_defaults)
+    {
+        QJsonDocument jconf= QJsonDocument::fromJson(iconf.readAll());
+        if (ui->chkCurrentFrameOnly->isEnabled())
+        {
+            ui->grpSpritesheetSettings->setChecked(jconf["spritesheet_export"].toBool(true));
+            ui->chkCurrentFrameOnly->setChecked(jconf["current_frame_only"].toBool(false));
+        }
+        ui->grpBitmapExport->setChecked(jconf["regular_export"].toBool(false));
+        ui->grpGritExport->setChecked(jconf["source_export"].toBool(true));
+        int spritesheet_columns= jconf["spritesheet_columns"].toInt(-1);
+        ui->chkAutoColumns->setChecked(spritesheet_columns<0);
+        if (spritesheet_columns>=0) ui->spbColumns->setValue(spritesheet_columns);
+        ui->cmbBitDepth->setCurrentIndex(jconf["source_bpp"].toInt(1));
+        ui->cmbDataType->setCurrentIndex(jconf["source_type"].toInt(1));
+        ui->cmbImageFormat->setCurrentIndex(jconf["source_format"].toInt(0));
+        ui->cmbMapFormat->setCurrentIndex(jconf["source_map"].toInt(0));
+        ui->cmbPalette->setCurrentIndex(jconf["source_palette"].toInt(2));
+        ui->chkCreateHeader->setChecked(jconf["source_header"].toBool(true));
+        ui->chk0ColorTrans->setChecked(jconf["regular_transparent"].toBool());
+
+        iconf.close();
+    }
+    else
+    {
+        std::cout << "[WARN] No export config file found, defaults will be used." << std::endl;
+    }
 }
 
 ExportDialog::~ExportDialog()
@@ -79,7 +115,42 @@ QString ExportDialog::GetOutputFileName()
     if (ofname.isEmpty())
         is_accepted= false;
 
+    SaveDefaults();
+
     return ofname;
+}
+
+void ExportDialog::SaveDefaults()
+{
+    QFile oconf= QFile(PATH_EXPORT_CONF);
+    if (!oconf.open(QIODevice::ReadWrite))
+    {
+        std::cout << "[ERR] Cannot save default export settings. Reason: " << oconf.errorString().toStdString() << std::endl;
+        return;
+    }
+
+    QJsonObject jobj= QJsonObject();
+
+    jobj.insert("spritesheet_export", QJsonValue(ui->grpSpritesheetSettings->isChecked()));
+    jobj.insert("current_frame_only", QJsonValue(ui->chkCurrentFrameOnly->isChecked()));
+    jobj.insert("regular_export", QJsonValue(ui->grpBitmapExport->isChecked()));
+    jobj.insert("source_export", QJsonValue(ui->grpGritExport->isChecked()));
+    if (ui->chkAutoColumns->isChecked())
+        jobj.insert("spritesheet_columns", QJsonValue(-1));
+    else
+        jobj.insert("spritesheet_columns", QJsonValue(ui->spbColumns->value()));
+    jobj.insert("source_bpp", QJsonValue(ui->cmbBitDepth->currentIndex()));
+    jobj.insert("source_type", QJsonValue(ui->cmbDataType->currentIndex()));
+    jobj.insert("source_format", QJsonValue(ui->cmbImageFormat->currentIndex()));
+    jobj.insert("source_map", QJsonValue(ui->cmbMapFormat->currentIndex()));
+    jobj.insert("source_palette", QJsonValue(ui->cmbPalette->currentIndex()));
+    jobj.insert("source_header", QJsonValue(ui->chkCreateHeader->isChecked()));
+    jobj.insert("regular_transparent", QJsonValue(ui->chk0ColorTrans->isChecked()));
+
+    QJsonDocument jconf= QJsonDocument(jobj);
+    oconf.write(jconf.toJson());
+
+    oconf.close();
 }
 
 QList<QString> ExportDialog::GritFlags()
