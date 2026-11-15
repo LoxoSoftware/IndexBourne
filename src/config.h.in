@@ -4,8 +4,8 @@
 #define CONFIG_H
 
 #define APP_VERSION         "@PROJECT_VERSION@"
-#define GIT_COMMIT_HASH     "@GIT_COMMIT_HASH@"
-#define GIT_BRANCH          "@GIT_BRANCH@"
+// #define GIT_COMMIT_HASH     "@GIT_COMMIT_HASH@"
+// #define GIT_BRANCH          "@GIT_BRANCH@"
 
 #define PATH_EXPORT_CONF    "./default_export.json"
 

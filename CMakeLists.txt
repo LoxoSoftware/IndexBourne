@@ -78,6 +78,11 @@ if(${QT_VERSION_MAJOR} EQUAL 6)
 endif()
 target_link_libraries(indexbourne PRIVATE QuaZip::QuaZip)
 
+target_compile_definitions(${PROJECT_NAME} PRIVATE
+    "-DGIT_COMMIT_HASH=\"${GIT_COMMIT_HASH}\"")
+target_compile_definitions(${PROJECT_NAME} PRIVATE
+    "-DGIT_BRANCH=\"${GIT_BRANCH}\"")
+
 configure_file(
     src/config.h.in
     "${CMAKE_CURRENT_BINARY_DIR}/config.h"
