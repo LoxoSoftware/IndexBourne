@@ -242,12 +242,25 @@ void ImageCanvas::Redraw()
     if (!image)
         return;
 
+    QPoint old_pos= this->pos();
+
     scene.clear();
 
-    setMinimumSize(image->width()*scaling,
-                   image->height()*scaling);
-    setMaximumSize(this->minimumSize());
-    scene.setSceneRect(this->rect());
+    if(scaling != scaling_old)
+    {
+        setMinimumSize(image->width()*scaling,
+                       image->height()*scaling);
+        setMaximumSize(this->minimumSize());
+        scene.setSceneRect(this->rect());
+        setGeometry(old_pos.x(), old_pos.y(), width(), height());
+    }
+    // int scaling_delta= scaling-scaling_old;
+    // if (scaling_delta>0)
+    //     setGeometry(old_pos.x()*(scaling_delta+1), old_pos.y()*(scaling_delta+1),
+    //                 width(), height());
+    // if (scaling_delta<0)
+    //     setGeometry(old_pos.x()*(scaling_delta-1), old_pos.y()*(scaling_delta-1),
+    //                 width(), height());
 
     QPixmap pix;
     QGraphicsPixmapItem* item;
@@ -309,6 +322,7 @@ void ImageCanvas::Redraw()
     }
 
     this->repaint();
+    scaling_old= scaling;
 }
 
 void ImageCanvas::PaintGrid(QPainter* painter)
@@ -993,6 +1007,8 @@ void ImageCanvas::mouseReleaseEvent(QMouseEvent* event)
 void ImageCanvas::mouseMoveEvent(QMouseEvent* event)
 {
     QPoint event_gpos;
+
+    mouse_current_pos= event->position();
 
     if (invalidate_last_mouse_pos)
     {

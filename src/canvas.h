@@ -55,12 +55,14 @@ private:
 
     Ui::ImageCanvas* ui;
     int scaling= 5;
+    int scaling_old= 0;
     QGraphicsScene scene;
     QBrush brush;
     QPen pen;
     QMenu* context_menu= nullptr;
     Qt::MouseButton mouse_down_button= Qt::NoButton;
     bool mouse_has_moved= false;
+    QPointF mouse_current_pos;
     QPointF mouse_last_pos;
     QPointF mouse_last_global_pos;
     QImage* current_layer;
