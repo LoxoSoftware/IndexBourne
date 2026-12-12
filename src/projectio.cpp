@@ -60,6 +60,10 @@ bool Project::SaveProject(QString filename)
         return false;
     }
 
+    //Make sure floating layer is applied before saving to prevent loss of data
+    if (Canvas())
+        Canvas()->ApplyFloatingLayer(true, true);
+
     QDir project_dir= QDir(filename.left(filename.lastIndexOf('/')));
 
     QuaZipFile ofile= QuaZipFile(&ozip);
