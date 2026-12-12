@@ -254,13 +254,6 @@ void ImageCanvas::Redraw()
         scene.setSceneRect(this->rect());
         setGeometry(old_pos.x(), old_pos.y(), width(), height());
     }
-    // int scaling_delta= scaling-scaling_old;
-    // if (scaling_delta>0)
-    //     setGeometry(old_pos.x()*(scaling_delta+1), old_pos.y()*(scaling_delta+1),
-    //                 width(), height());
-    // if (scaling_delta<0)
-    //     setGeometry(old_pos.x()*(scaling_delta-1), old_pos.y()*(scaling_delta-1),
-    //                 width(), height());
 
     QPixmap pix;
     QGraphicsPixmapItem* item;
@@ -445,6 +438,7 @@ void ImageCanvas::SetFrame(Frame* frame)
     if (current_layer_index >= frame->LayerCount())
         current_layer_index= 0;
 
+    scaling_old= 0;
     this->current_layer= frame->LayerAt(current_layer_index);
     this->image= current_layer;
     this->selection= QImage(frame->ImageSize(), QImage::Format_Indexed8);
