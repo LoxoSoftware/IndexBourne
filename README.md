@@ -1,3 +1,7 @@
+# ⚠️ Project has moved
+To decrease the activity of AI bot scraping, I'm moving the project to https://gitgud.io/Loxo/indexbourne.  
+This repository will still be accessible here, but it won't receive any sort of activity. Please check the link above.
+
 ## IndexBourne
 IndexBourne is an image editor that is aimed at editing indexed images using an 8-bit palette.
 The primary goal for this project is to be an easy way to make/edit graphics to be used in GBA developement.
